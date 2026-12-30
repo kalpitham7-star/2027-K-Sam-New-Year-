@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Love Story ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Trebuchet MS', sans-serif;
+  color: white;
+  background: linear-gradient(
+    135deg,
+    #a020f0,
+    #ec4899,
+    #2563eb,
+    #06b6d4
+  );
+  background-size: 400% 400%;
+  animation: gradient 12s ease infinite;
+  overflow-x: hidden;
+}
+
+@keyframes gradient {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.sparkle {
+  position: fixed;
+  color: #fff5c7;
+  pointer-events: none;
+  z-index: 1;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from {opacity: .2; transform: scale(.5);}
+  to {opacity: 1; transform: scale(1.3);}
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: floatUp 8s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+  position: relative;
+  z-index: 2;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  background: rgba(20, 15, 50, .92);
+  border: 2px solid rgba(255,255,255,.18);
+  border-radius: 25px;
+  padding: 25px 22px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.35);
+  animation: appear .6s ease;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.progress {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 23px;
+}
+
+.progress span {
+  height: 4px;
+  flex: 1;
+  border-radius: 10px;
+  background: #504b69;
+}
+
+.progress span.active {
+  background: linear-gradient(90deg,#ffcc70,#ff4b91);
+}
+
+.tag {
+  display: inline-block;
+  background: linear-gradient(90deg,#ffcf70,#ff83a9);
+  color: #36133e;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 5px 12px;
+  border-radius: 30px;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-size: 27px;
+  line-height: 1.25;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #e8e3f7;
+  margin-bottom: 15px;
+}
+
+.photo {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  border: 5px solid white;
+  border-radius: 13px;
+  margin: 12px 0 18px;
+  box-shadow: 0 5px 20px rgba(255,255,255,.15);
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+}
+
+button {
+  border: none;
+  padding: 11px 22px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  color: white;
+  background: #514d67;
+  font-size: 14px;
+}
+
+.next, .yes {
+  background: linear-gradient(120deg,#ff4b91,#ff9b32);
+  box-shadow: 0 5px 15px rgba(255,75,145,.35);
+}
+
+.next:active, .yes:active {
+  transform: scale(.94);
+}
+
+.counter {
+  font-size: 12px;
+  color: #d7c8e8;
+}
+
+.final {
+  text-align: center;
+}
+
+.final h1 {
+  font-size: 29px;
+}
+
+.yes {
+  font-size: 18px;
+  padding: 13px 40px;
+  margin: 12px;
+}
+
+.love-note {
+  color: #ffd76b;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+.celebration {
+  display: none;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.celebration h1 {
+  font-size: 30px;
+}
+
+.clap {
+  font-size: 55px;
+  animation: clap 0.5s infinite alternate;
+  margin: 20px 0;
+}
+
+@keyframes clap {
+  from {transform: scale(.9) rotate(-8deg);}
+  to {transform: scale(1.2) rotate(8deg);}
+}
+
+.confetti {
+  position: fixed;
+  top: -15px;
+  width: 9px;
+  height: 13px;
+  z-index: 10;
+  pointer-events: none;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(900deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width:400px) {
+  h1 {font-size:24px;}
+  p {font-size:14px;}
+  .card {padding:20px 17px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card" id="card">
+
+    <div class="progress" id="progress"></div>
+
+    <div id="content"></div>
+
+  </div>
+</div>
+
+<script>
+
+const slides = [
+
+{
+tag:"SLIDE 1 • NEW YEAR",
+title:"Happy New Year, K-Sam ❤️",
+text:"Even though miles still separate us and we haven't had our first real hug yet, entering a brand-new year with you in my corner makes every single day feel brighter, warmer, and worth looking forward to.",
+image:"https://images.unsplash.com/photo-1648729415009-0ea9106c4ea8?auto=format&fit=crop&w=900"
+},
+
+{
+tag:"SLIDE 2 • DEEP GRATITUDE",
+title:"Thank you for your patience and heart",
+text:"I am endlessly grateful for the way you listen without judging me, for the gentleness in your voice when my thoughts get loud, and for making me feel genuinely valued even through a phone screen.",
+image:"https://images.unsplash.com/photo-1607946035451-30a7960a8c55?auto=format&fit=crop&w=900"
+},
+
+{
+tag:"SLIDE 3 • EVERYDAY MAGIC",
+title:"Seven months of turning chats into home",
+text:"Thank you for every random meme, every long late-night talk that stretches past what we planned, and every small check-in that reminds me I'm never truly alone in this long-distance story.",
+image:"https://images.unsplash.com/photo-1657305724733-51479a7309cc?auto=format&fit=crop&w=900"
+},
+
+{
+tag:"SLIDE 4 • OUR TIMELINE",
+title:"May 6, May 18, and all our tomorrows",
+text:"We crossed paths online on May 6, our love anniversary started on May 18, and I thank the universe every day that my favourite chapter of this year turned into the foundation for next year and forever.",
+image:"https://images.unsplash.com/photo-1746397795122-da0073974d66?auto=format&fit=crop&w=900"
+},
+
+{
+tag:"SLIDE 5 • TEASING TIME",
+title:"The 18th midnight sleepover",
+text:"Every month on the 18th is our love anniversary, yet somehow your sleep schedule acts like midnight doesn't exist while I'm wide awake holding my wish, only for you to show up in the morning looking all innocent. 😂❤️",
+image:"https://cdn.prod.website-files.com/632467e99ce860a2921c610d/6648cafa3222abe83720fbc5_premarital%20course.jpg"
+},
+
+{
+tag:"SLIDE 6 • HALL OF FAME",
+title:"Once in seven months is still iconic",
+text:"Out of all seven months we've celebrated our love anniversary, you beat me to 12:00 AM literally once — and honestly, I'm still grateful for that one miracle while hoping the new year brings a sequel, K-Sam.",
+image:"https://images-pw.pixieset.com/elementfield/690441973/DSC07949-0414e019-1000.jpg"
+},
+
+{
+tag:"SLIDE 7 • NEXT YEAR GOALS",
+title:"Growing stronger into next year",
+text:"Thank you for staying through the busy days, the distance, and my teasing; next year I want even more laughter, bigger dreams, faster midnight wishes on the 18th, and the day we finally meet in person.",
+image:"https://images.unsplash.com/photo-1607946035451-30a7960a8c55?auto=format&fit=crop&w=900"
+},
+
+{
+tag:"SLIDE 8 • FINAL QUESTION",
+title:"Will you be mine forever, K-Sam? ❤️",
+text:"After all the gratitude, memories, and love anniversaries we've shared, tell me — are you ready to walk into next year and forever right beside me?",
+image:"https://images.unsplash.com/photo-1648729415009-0ea9106c4ea8?auto=format&fit=crop&w=900",
+final:true
+}
+
+];
+
+let current = 0;
+
+const content = document.getElementById("content");
+const progress = document.getElementById("progress");
+
+function showSlide() {
+
+  const s = slides[current];
+
+  progress.innerHTML = slides.map((_,i)=>
+    `<span class="${i<=current?'active':''}"></span>`
+  ).join("");
+
+  if(s.final) {
+
+    content.innerHTML = `
+      <div class="final">
+
+        <span class="tag">${s.tag}</span>
+
+        <h1>${s.title}</h1>
+
+        <img class="photo" src="${s.image}">
+
+        <p>${s.text}</p>
+
+        <button class="yes" onclick="celebrate()">
+          YES ❤️
+        </button>
+
+        <div class="love-note">
+          Your love story is officially renewed
+          for the new year, K-Sam. 💗
+        </div>
+
+        <div class="buttons">
+          <button onclick="previous()">Back</button>
+          <span class="counter">8 / 8</span>
+        </div>
+
+      </div>
+    `;
+
+  } else {
+
+    content.innerHTML = `
+      <span class="tag">${s.tag}</span>
+
+      <h1>${s.title}</h1>
+
+      <p>${s.text}</p>
+
+      <img class="photo" src="${s.image}">
+
+      <div class="buttons">
+
+        <button onclick="previous()"
+          ${current===0?'disabled':''}>
+          Back
+        </button>
+
+        <span class="counter">
+          ${current+1} / 8
+        </span>
+
+        <button class="next" onclick="next()">
+          Next
+        </button>
+
+      </div>
+    `;
+
+  }
+
+}
+
+function next() {
+  if(current < slides.length-1) {
+    current++;
+    showSlide();
+  }
+}
+
+function previous() {
+  if(current > 0) {
+    current--;
+    showSlide();
+  }
+}
+
+function celebrate() {
+
+  document.getElementById("progress").style.display="none";
+
+  content.innerHTML = `
+    <div class="celebration" style="display:block">
+
+      <div class="clap">👏 👏</div>
+
+      <h1>YAYYYYY! ❤️</h1>
+
+      <h1>It's a YES! 💍</h1>
+
+      <img class="photo"
+      src="https://images.unsplash.com/photo-1746397795122-da0073974d66?auto=format&fit=crop&w=900">
+
+      <p>
+        Yay! Our forever story is officially renewed
+        for the new year, K-Sam.
+      </p>
+
+      <p>
+        Here's to us and all our tomorrows. ❤️
+      </p>
+
+      <h1>Forever starts with us! 🥹❤️</h1>
+
+      <div style="font-size:35px;margin-top:15px">
+        💕 ✨ 💖 🥂 ✨ 💕
+      </div>
+
+    </div>
+  `;
+
+  // Colourful confetti celebration
+  for(let i=0;i<180;i++) {
+
+    let piece=document.createElement("div");
+
+    piece.className="confetti";
+
+    piece.style.left=Math.random()*100+"vw";
+
+    piece.style.background=[
+      "#ff4b91",
+      "#ffd700",
+      "#00e5ff",
+      "#a855f7",
+      "#ffffff",
+      "#ff8c42"
+    ][Math.floor(Math.random()*6)];
+
+    piece.style.animationDuration=(2+Math.random()*3)+"s";
+
+    piece.style.animationDelay=Math.random()*1.5+"s";
+
+    document.body.appendChild(piece);
+
+    setTimeout(()=>piece.remove(),6000);
+
+  }
+
+  // Celebration hearts
+  for(let i=0;i<30;i++) {
+
+    let heart=document.createElement("div");
+
+    heart.className="heart";
+
+    heart.innerHTML=["❤️","💖","💕","✨","💗"][
+      Math.floor(Math.random()*5)
+    ];
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*25)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),8000);
+
+  }
+
+}
+
+// Floating sparkles
+for(let i=0;i<35;i++) {
+
+  let star=document.createElement("div");
+
+  star.className="sparkle";
+  star.innerHTML="✦";
+
+  star.style.left=Math.random()*100+"vw";
+  star.style.top=Math.random()*100+"vh";
+  star.style.fontSize=(8+Math.random()*15)+"px";
+  star.style.animationDelay=Math.random()*3+"s";
+
+  document.body.appendChild(star);
+
+}
+
+// Floating hearts
+setInterval(()=>{
+
+  let heart=document.createElement("div");
+
+  heart.className="heart";
+  heart.innerHTML="♡";
+
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize="20px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),8000);
+
+},700);
+
+showSlide();
+
+</script>
+
+</body>
+</html>
